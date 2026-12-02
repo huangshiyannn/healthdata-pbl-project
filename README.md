@@ -5,7 +5,7 @@
 ## 课程概览
 
 - **课程主题**：生物医学/健康数据的理解、建模、统计检验与机器学习，配合可复现的分析流程。
-- **组织方式**：`lessons/` 下按 `lesson01`～`lesson09` 分目录，每个 lesson 是一个独立小项目。
+- **组织方式**：`lessons/` 下按 `lesson01`～`lesson10` 分目录，每个 lesson 是一个独立小项目。
 - **最终交付**：本仓库链接 + 各 lesson 的研究文档 + 3 分钟展示（展示一条完整证据链，并说明一个研究局限）。
 
 ## 目录结构
@@ -24,7 +24,8 @@ healthdata_pbl_project/
    │  └─ reflection.md       # 本课反思：失败尝试、修改理由、下一步
    ├─ lesson02/
    ├─ ……
-   └─ lesson09/
+   ├─ lesson09/
+   └─ lesson10/
 ```
 
 ## Lesson 清单与完成状态
@@ -40,6 +41,7 @@ healthdata_pbl_project/
 | lesson07 | 线性模型：LDA 与 Logistic | ✅ | ✅ | ✅ | ✅ | ☐ | 已建骨架 |
 | lesson08 | SVM 与 Margin（脊柱生物力学） | ✅ | ✅ | ✅ | ✅ | ☐ | 已建骨架 |
 | lesson09 | 集成学习与 Bootstrap（CTG / WDBC） | ✅ | ✅ | ✅ | ✅ | ☐ | 已建骨架 |
+| lesson10 | 欠拟合与过拟合识别 / 泄露与分布变化（WDBC + 模拟） | ✅ | ✅ | ✅ | ✅ | ☐ | 已建骨架 |
 
 > 状态在整理过程中更新：待整理 / 已建骨架 / 可复现 / 已完成同伴复现。
 
