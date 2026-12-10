@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "python": "3.13.12",
+  "sklearn": "1.8.0",
+  "wdbc_rows": 569,
+  "train": 341,
+  "validation": 114,
+  "locked_test": 114,
+  "note": "Sample-level split by label stratification. No patient grouping or center field; results are limited to this dataset and split. Never clinical evidence."
+}

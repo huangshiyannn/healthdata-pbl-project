@@ -1,0 +1,21 @@
+{
+  "command": "python Figure/Source/Fig05_B01_v01.py",
+  "model": "L2",
+  "C": 1,
+  "seed": 42,
+  "threshold": 0.5,
+  "n_bootstrap": 2000,
+  "python": "3.12.10",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.8.0",
+  "matplotlib": "3.11.2",
+  "font": "Microsoft YaHei",
+  "sha256": {
+    "data/wdbc.csv": "db5fe6fc4a549d779340f8ac8990598077d9520405b6560fef89498d74196033",
+    "scripts/run_experiments.py": "e1bfbd64536822e08ebbf1efeba60a678a8a59241066e6f594225ff55bf3348c",
+    "Figure/Source/Fig05_B01_v01_E3/E3-bootstrap.csv": "fdd4cdfe29a46a2e89545deaf080f47e2216e91ba323e2238cf387becc07e15c",
+    "Figure/Source/Fig05_B01_v01_E3/E3-calibration.csv": "de1ac2a7c15df15bfd1f8c2f691b48b89789dc170daf9a4a9001c704348ecb95",
+    "Figure/Source/Fig05_B01_v01_E3/E3-metrics.csv": "d523fe2f2bb9273f9f8b4eab3b74d443a5ec4f79d974e7c32a68ba652b2d2e11"
+  }
+}

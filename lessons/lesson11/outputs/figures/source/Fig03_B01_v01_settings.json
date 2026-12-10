@@ -1,0 +1,13 @@
+{
+  "command": "python Figure/Source/Fig03_B01_v01.py",
+  "E1_batch": "Fig02_B01_v01",
+  "input_sha256": {
+    "Fig02_B01_v01_E1/E1-path.csv": "1bafc67f0b76e8c935f3e9b5bf0ae58658cf27db94ace50cdb5f8ec6ed799666",
+    "Fig02_B01_v01_E1/E1-comparison.csv": "315e7a85355f2b9cebc516fe09eec1f3064ccd13263900004e9ad76725a4ef00",
+    "Fig02_B01_v01_settings.json": "7522f794c82afffcf4cbd36b7e231ee0445483f35cef668972822a106931eabf"
+  },
+  "python": "3.12.10",
+  "numpy": "2.5.4",
+  "matplotlib": "3.11.2",
+  "chinese_font": "Microsoft YaHei"
+}

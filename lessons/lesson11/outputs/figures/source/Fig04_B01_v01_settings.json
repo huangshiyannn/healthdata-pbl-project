@@ -1,0 +1,22 @@
+{
+  "command": "python Figure/Source/Fig04_B01_v01.py",
+  "seed": 42,
+  "C_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "python": "3.12.10",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.8.0",
+  "matplotlib": "3.11.2",
+  "font": "Microsoft YaHei",
+  "sha256": {
+    "data/wdbc.csv": "db5fe6fc4a549d779340f8ac8990598077d9520405b6560fef89498d74196033",
+    "scripts/run_experiments.py": "e1bfbd64536822e08ebbf1efeba60a678a8a59241066e6f594225ff55bf3348c",
+    "Figure/Source/Fig04_B01_v01_E2/E2-cv-grid.csv": "f1f713d205d9f9ddcd3fc85eccab8a3cc2db603e7edf08d47e31bddec6849dc2",
+    "Figure/Source/Fig04_B01_v01_E2/E2-nested-folds.csv": "e4796cd9577b50623a7c242290adf7550e75d4d8b46b9679bce52ba805674ae1"
+  }
+}

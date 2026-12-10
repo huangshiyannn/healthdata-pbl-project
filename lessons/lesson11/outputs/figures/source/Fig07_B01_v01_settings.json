@@ -1,0 +1,15 @@
+{
+  "command": "python Figure/Source/Fig07_B01_v01.py",
+  "python": "3.12.10",
+  "matplotlib": "3.11.2",
+  "font": "Microsoft YaHei",
+  "evidence": [
+    "5 轮选出 5 种配置（图 4C）",
+    "AUC 0.991 · 预测 46.5% · 观察 76.2%（n = 21，图 6C）"
+  ],
+  "sha256": {
+    "student-worksheet.md": "a224327c9bdde548d7789c6f4ef356c875a4bd81f5db9c59379f684dd4f2d07d",
+    "Figure/Source/Fig04_B01_v01_E2/E2-nested-folds.csv": "e4796cd9577b50623a7c242290adf7550e75d4d8b46b9679bce52ba805674ae1",
+    "Figure/Source/Fig05_B01_v01_E3/E3-calibration.csv": "de1ac2a7c15df15bfd1f8c2f691b48b89789dc170daf9a4a9001c704348ecb95"
+  }
+}

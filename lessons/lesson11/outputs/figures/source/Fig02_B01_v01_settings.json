@@ -1,0 +1,15 @@
+{
+  "command": "python Figure/Source/Fig02_B01_v01.py",
+  "input_sha256": {
+    "data\\wdbc.csv": "db5fe6fc4a549d779340f8ac8990598077d9520405b6560fef89498d74196033",
+    "scripts\\run_experiments.py": "e1bfbd64536822e08ebbf1efeba60a678a8a59241066e6f594225ff55bf3348c"
+  },
+  "python": "3.12.10",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.8.0",
+  "matplotlib": "3.11.2",
+  "chinese_font": "Microsoft YaHei",
+  "seed": 42,
+  "nonzero_threshold": 1e-06
+}

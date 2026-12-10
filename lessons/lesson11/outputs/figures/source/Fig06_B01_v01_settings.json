@@ -1,0 +1,9 @@
+{
+  "command": "python Figure/Source/Fig06_B01_v01.py",
+  "E3_batch": "Fig05_B01_v01",
+  "input": "Fig05_B01_v01_E3/E3-calibration.csv",
+  "sha256": "de1ac2a7c15df15bfd1f8c2f691b48b89789dc170daf9a4a9001c704348ecb95",
+  "python": "3.12.10",
+  "matplotlib": "3.11.2",
+  "font": "Microsoft YaHei"
+}
