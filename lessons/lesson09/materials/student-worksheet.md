@@ -2,14 +2,14 @@
 
 姓名：________  小组：________  日期：________
 
-研究问题：在同一数据和同一验证协议下，多个模型如何组合，是否真的带来更好的表现与更稳定的预测？请先写预测，再分析数据，最后用证据限制结论。你可以运行 `scripts/demo_ensemble.py` 作为起点，也可以自己写代码，分析内容不限于本工作单。
+研究问题：在同一数据和同一验证协议下，多个模型如何组合，是否真的带来更好的表现与更稳定的预测？请先写预测，再分析数据，最后用证据限制结论。你可以运行 `src/demo_ensemble.py` 作为起点，也可以自己写代码，分析内容不限于本工作单。
 
 ## 数据与协议
 
 本课使用教师选定的一套数据（二选一）：
 
-- 方案 A：WDBC 乳腺肿块细胞核特征，`data/`，标签 `malignant=1`。运行 `python scripts/demo_ensemble.py --data wdbc`。
-- 方案 B：CTG 胎心监护信号特征，`data-ctg/`，标签 `pathologic=1`。同一 `recording_id` 的片段来自同一段录音，交叉验证时必须按它分组。运行 `python scripts/demo_ensemble.py --data ctg`。
+- 方案 A：WDBC 乳腺肿块细胞核特征，`data/`，标签 `malignant=1`。运行 `python src/demo_ensemble.py --data wdbc`。
+- 方案 B：CTG 胎心监护信号特征，`data-ctg/`，标签 `pathologic=1`。同一 `recording_id` 的片段来自同一段录音，交叉验证时必须按它分组。运行 `python src/demo_ensemble.py --data ctg`。
 
 演示结果写在项目根目录 `.tmp/ensemble/<数据名>/`。
 

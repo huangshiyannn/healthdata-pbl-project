@@ -63,4 +63,4 @@ StandardScaler 仅在训练集拟合。几何实验使用同一训练 scaler 变
 | `teacher/all-measurements.csv` | 310 条全字段教学整理表 |
 | `teacher/split-manifest.json` | 来源、哈希、版本、下载时间、划分 ID |
 
-运行 `python -B scripts/prepare_data.py` 可从保留的原档重建。实验图、指标表和审核文件只输出到项目 `.tmp/svm/`。请勿把完整原始归档或教师全表提前发给学生，然后声称测试标签仍然不可见。
+运行 `python -B src/prepare_data.py` 可从保留的原档重建。实验图、指标表和审核文件只输出到项目 `.tmp/svm/`。请勿把完整原始归档或教师全表提前发给学生，然后声称测试标签仍然不可见。

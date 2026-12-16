@@ -4,7 +4,7 @@
 
 ## 课前与课时
 
-安装依赖，运行 `python -B scripts/teacher_analysis.py`。检查项目 `.tmp/svm/feasibility/summary.json` 中六项检查均为true，再打开Notebook确认默认两个测试开关为False。标准课件不给出实验结果表，讲清定义、问题与控制变量即可。
+安装依赖，运行 `python -B src/teacher_analysis.py`。检查项目 `.tmp/svm/feasibility/summary.json` 中六项检查均为true，再打开Notebook确认默认两个测试开关为False。标准课件不给出实验结果表，讲清定义、问题与控制变量即可。
 
 - 第一课堂45分钟：数据与边界5分钟；B距离和margin15分钟；C删除点10分钟；soft margin、hinge与C10分钟；退出卡5分钟。
 - 课间60–90分钟：完成Notebook和工作单A–F。代码已提供，时间主要用于预测、观察、解释。

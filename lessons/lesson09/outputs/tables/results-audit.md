@@ -1,6 +1,6 @@
 # CTG 分析结果审计报告
 
-审计范围：`analysis-plan.md`、`04_分析代码/ctg_analysis.py`、`05_分析结果/` 中的结果文件、`09_工作记录/ctg-analysis-output.log`、`09_工作记录/ctg-analysis-run.log`、`project-brief.md`。本报告只核对现有产物，没有重跑分析，也没有改动原始数据或锁定测试结果。
+审计范围：`analysis-plan.md`、`src/ctg_analysis.py`、`05_分析结果/` 中的结果文件、`09_工作记录/ctg-analysis-output.log`、`09_工作记录/ctg-analysis-run.log`、`project-brief.md`。本报告只核对现有产物，没有重跑分析，也没有改动原始数据或锁定测试结果。
 
 ## 1. 数据集、样本量与划分
 

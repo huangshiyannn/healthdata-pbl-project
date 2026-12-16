@@ -5,7 +5,7 @@
 ## 主文图 1：数据与验证设计
 
 - **回答的问题：** 分析流程如何安排，哪些数据用于模型比较、稳定性分析和锁定测试？
-- **真实结果文件：** `05_分析结果/sample-flow.csv`、`data-quality.json`、`run-info.json`；设计规则核对 `analysis-plan.md` 与 `04_分析代码/ctg_analysis.py`。
+- **真实结果文件：** `05_分析结果/sample-flow.csv`、`data-quality.json`、`run-info.json`；设计规则核对 `analysis-plan.md` 与 `src/ctg_analysis.py`。
 - **面板作用：** 单面板流程示意。不画性能值或类别柱形图。显示固定 train、validation、locked test 三个分区及用途；train+validation 进入录音分组五折 CV，train 录音整群 bootstrap 后在固定 validation 预测，train+validation 拟合后对 locked test 一次评价，测试录音级 bootstrap 用于固定模型指标差值区间。流程框只标分区名称，不再重复各分区计数。
 - **对应论文结论：** 主要性能、训练扰动稳定性和锁定测试来自不同分析环节；CV/重抽样遵循录音分组。
 - **是否需要新增分析：** 否。只把现有设计和计数文件可确认的流程绘成图。

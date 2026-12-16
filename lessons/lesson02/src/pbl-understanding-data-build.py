@@ -3,7 +3,7 @@
 
 This course-specific script creates objective-mapped evidence, four DOCX
 teaching documents, a reproducible notebook, and the package manifest.  It
-writes only inside ``class2026/materials/2. Data``.
+writes inside this lesson's ``data/``, ``src/`` and ``outputs/`` folders.
 """
 
 from __future__ import annotations
@@ -13,6 +13,8 @@ import math
 import sys
 from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -97,7 +99,7 @@ MISCONCEPTIONS = [
 
 
 def rel_asset(name: str) -> str:
-    return f"assets/pbl-{SLUG}/{name}"
+    return f"outputs/{name}"
 
 
 def save_csv(df: pd.DataFrame, name: str) -> Path:
@@ -1313,22 +1315,22 @@ def build_notebook() -> Path:
     path = NOTEBOOK_DIR / f"pbl-{SLUG}-lab.ipynb"
     cells = [
         notebook_cell("markdown", "# 理解数据与机器学习准备\n\n本notebook离线复现Packet B至D的主要证据。它用于教学，不提供临床、因果或部署结论。每一节对应探究问题，并要求解释结果如何修改总Data readiness plan。"),
-        notebook_cell("code", "from pathlib import Path\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_breast_cancer\nfrom sklearn.decomposition import PCA\nfrom sklearn.feature_selection import mutual_info_classif\nfrom sklearn.metrics import pairwise_distances\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nASSET_DIR = Path('../assets/pbl-understanding-data')\nheart = pd.read_csv(ASSET_DIR / 'heart-disease-four-site.csv')\nheart['disease_binary'] = (heart['num'] > 0).astype(int)\ncancer_bunch = load_breast_cancer(as_frame=True)\ncancer_x = cancer_bunch.data.copy()\nprint(heart.shape, cancer_x.shape)"),
+        notebook_cell("code", "from pathlib import Path\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_breast_cancer\nfrom sklearn.decomposition import PCA\nfrom sklearn.feature_selection import mutual_info_classif\nfrom sklearn.metrics import pairwise_distances\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nDATA_DIR = Path('../data')\nOUT_DIR = Path('../outputs')\nheart = pd.read_csv(DATA_DIR / 'heart-disease-four-site.csv')\nheart['disease_binary'] = (heart['num'] > 0).astype(int)\ncancer_bunch = load_breast_cancer(as_frame=True)\ncancer_x = cancer_bunch.data.copy()\nprint(heart.shape, cancer_x.shape)"),
         notebook_cell("markdown", "## Q1和Q2 数据对象 变量语义与结构\n\n检查数据字典中的角色和测量尺度。不要把数字编码自动解释为连续变量。"),
-        notebook_cell("code", "dictionary = pd.read_csv(ASSET_DIR / 'packet-b-data-dictionary.csv')\nscale_cases = pd.read_csv(ASSET_DIR / 'packet-b-measurement-scale-cases.csv')\nstructures = pd.read_csv(ASSET_DIR / 'packet-b-structure-types.csv')\ndisplay(dictionary)\ndisplay(scale_cases)\ndisplay(structures)\nassert dictionary.loc[dictionary.variable.eq('cp'), 'measurement_scale'].iloc[0] == 'nominal multiclass'\nassert set(scale_cases.measurement_scale) >= {'nominal','ordinal','interval','ratio'}"),
+        notebook_cell("code", "dictionary = pd.read_csv(OUT_DIR / 'packet-b-data-dictionary.csv')\nscale_cases = pd.read_csv(OUT_DIR / 'packet-b-measurement-scale-cases.csv')\nstructures = pd.read_csv(OUT_DIR / 'packet-b-structure-types.csv')\ndisplay(dictionary)\ndisplay(scale_cases)\ndisplay(structures)\nassert dictionary.loc[dictionary.variable.eq('cp'), 'measurement_scale'].iloc[0] == 'nominal multiclass'\nassert set(scale_cases.measurement_scale) >= {'nominal','ordinal','interval','ratio'}"),
         notebook_cell("markdown", "反思：如果把cp直接当作连续变量，距离和模型系数会隐含什么不存在的顺序？记录数据与有序数据的独立性假设有什么不同？"),
         notebook_cell("markdown", "## Q3和Q4 维度与数据质量 Packet B"),
-        notebook_cell("code", "numeric = [c for c in heart.columns if c not in ['record_id','site','disease_binary']]\nmissing_overall = heart[numeric].isna().sum().sort_values(ascending=False)\nmissing_by_site = heart.groupby('site')[numeric].apply(lambda x: x.isna().mean()*100)\ndisplay(missing_overall.to_frame('missing_n'))\ndisplay(missing_by_site)\nprint('duplicate feature rows', heart.drop(columns=['record_id','disease_binary']).duplicated().sum())\nprint('recorded zeros', {c:int((heart[c]==0).sum()) for c in ['trestbps','chol','thalach']})\ndisplay(pd.read_csv(ASSET_DIR / 'packet-b-quality-evidence-boundaries.csv'))\nprint(pd.crosstab(heart.site, heart.num, normalize='index').round(3))"),
+        notebook_cell("code", "numeric = [c for c in heart.columns if c not in ['record_id','site','disease_binary']]\nmissing_overall = heart[numeric].isna().sum().sort_values(ascending=False)\nmissing_by_site = heart.groupby('site')[numeric].apply(lambda x: x.isna().mean()*100)\ndisplay(missing_overall.to_frame('missing_n'))\ndisplay(missing_by_site)\nprint('duplicate feature rows', heart.drop(columns=['record_id','disease_binary']).duplicated().sum())\nprint('recorded zeros', {c:int((heart[c]==0).sum()) for c in ['trestbps','chol','thalach']})\ndisplay(pd.read_csv(OUT_DIR / 'packet-b-quality-evidence-boundaries.csv'))\nprint(pd.crosstab(heart.site, heart.num, normalize='index').round(3))"),
         notebook_cell("markdown", "反思：哪些模式是事实？哪些原因需要采集流程、仪器或中心信息才能判断？什么发现会迫使你停止合并四个中心？"),
         notebook_cell("markdown", "## Q5 距离 相似性和信息度量 Packet C"),
-        notebook_cell("code", "cols = ['age','trestbps','chol','thalach','oldpeak']\nx = heart[cols].fillna(heart[cols].median())\nraw = x.to_numpy()\nz = StandardScaler().fit_transform(raw)\nd_raw = pairwise_distances(raw, metric='euclidean')\nd_z_e = pairwise_distances(z, metric='euclidean')\nd_z_m = pairwise_distances(z, metric='manhattan')\nd_z_p3 = pairwise_distances(z, metric='minkowski', p=3)\nVI = np.linalg.pinv(np.cov(z, rowvar=False))\nd_z_mahal = pairwise_distances(z, metric='mahalanobis', VI=VI)\nanchor = 0\nfor name, d in [('raw Euclidean', d_raw), ('standardized Euclidean', d_z_e), ('standardized Manhattan', d_z_m), ('Minkowski p3', d_z_p3), ('Mahalanobis', d_z_mahal)]:\n    order = np.argsort(d[anchor])[1:7]\n    print(name, heart.loc[order, 'record_id'].tolist())\n# Mahalanobis additionally depends on a stable covariance estimate.\nprint(pd.read_csv(ASSET_DIR / 'packet-c-metric-comparison.csv'))\n# cosine and correlation respond differently to scaling and translation\nv = z[0]\nfor label, w in [('scaled', 2*v), ('shifted', v+2), ('reversed', v[::-1])]:\n    cosine = np.dot(v,w)/(np.linalg.norm(v)*np.linalg.norm(w))\n    correlation = np.corrcoef(v,w)[0,1]\n    print(label, 'cosine', round(cosine,3), 'correlation', round(correlation,3))"),
+        notebook_cell("code", "cols = ['age','trestbps','chol','thalach','oldpeak']\nx = heart[cols].fillna(heart[cols].median())\nraw = x.to_numpy()\nz = StandardScaler().fit_transform(raw)\nd_raw = pairwise_distances(raw, metric='euclidean')\nd_z_e = pairwise_distances(z, metric='euclidean')\nd_z_m = pairwise_distances(z, metric='manhattan')\nd_z_p3 = pairwise_distances(z, metric='minkowski', p=3)\nVI = np.linalg.pinv(np.cov(z, rowvar=False))\nd_z_mahal = pairwise_distances(z, metric='mahalanobis', VI=VI)\nanchor = 0\nfor name, d in [('raw Euclidean', d_raw), ('standardized Euclidean', d_z_e), ('standardized Manhattan', d_z_m), ('Minkowski p3', d_z_p3), ('Mahalanobis', d_z_mahal)]:\n    order = np.argsort(d[anchor])[1:7]\n    print(name, heart.loc[order, 'record_id'].tolist())\n# Mahalanobis additionally depends on a stable covariance estimate.\nprint(pd.read_csv(OUT_DIR / 'packet-c-metric-comparison.csv'))\n# cosine and correlation respond differently to scaling and translation\nv = z[0]\nfor label, w in [('scaled', 2*v), ('shifted', v+2), ('reversed', v[::-1])]:\n    cosine = np.dot(v,w)/(np.linalg.norm(v)*np.linalg.norm(w))\n    correlation = np.corrcoef(v,w)[0,1]\n    print(label, 'cosine', round(cosine,3), 'correlation', round(correlation,3))"),
         notebook_cell("code", "mi_frame = heart[['age','chol','cp','exang','disease_binary']].copy()\nmi_frame['age_bin'] = pd.qcut(mi_frame.age, 5, duplicates='drop').cat.codes\nmi_frame['chol_bin'] = pd.qcut(mi_frame.chol, 5, duplicates='drop').cat.codes\nmi_x = mi_frame[['age_bin','chol_bin','cp','exang']].fillna(-1).astype(int)\nmi = mutual_info_classif(mi_x, mi_frame.disease_binary, discrete_features=True, random_state=42)\npd.Series(mi, index=mi_x.columns, name='mutual_information')"),
         notebook_cell("markdown", "反思：哪个度量表达绝对数值差、向量方向、中心化后的共变趋势或信息依赖？任何一个较大数值是否足以证明临床相似或因果关系？"),
         notebook_cell("markdown", "## Q6 二值与混合变量相似性"),
-        notebook_cell("code", "binary = pd.read_csv(ASSET_DIR / 'packet-c-binary-similarity.csv')\nmixed = pd.read_csv(ASSET_DIR / 'packet-c-mixed-similarity.csv')\ndisplay(binary)\ndisplay(mixed)\nprint('SMC counts joint zeros; Jaccard ignores them. Mixed distance excludes missing dimensions and rescales continuous variables.')"),
+        notebook_cell("code", "binary = pd.read_csv(OUT_DIR / 'packet-c-binary-similarity.csv')\nmixed = pd.read_csv(OUT_DIR / 'packet-c-mixed-similarity.csv')\ndisplay(binary)\ndisplay(mixed)\nprint('SMC counts joint zeros; Jaccard ignores them. Mixed distance excludes missing dimensions and rescales continuous variables.')"),
         notebook_cell("markdown", "反思：在症状或突变是否出现的特征中，共同未出现应否构成强相似证据？混合距离权重应由谁决定？"),
         notebook_cell("markdown", "## Q7 抽样与聚合"),
-        notebook_cell("code", "sampling = pd.read_csv(ASSET_DIR / 'packet-c-sampling-replicates.csv')\ndisplay(sampling.groupby('method')[['max_site_proportion_error','disease_prevalence_abs_error']].agg(['mean','std','max']))\naggregation = heart.groupby('site').agg(n=('record_id','size'), age_mean=('age','mean'), age_sd=('age','std'), prevalence=('disease_binary','mean'))\ndisplay(aggregation)\nprint('Patient rows:', len(heart), 'Aggregated site rows:', len(aggregation))"),
+        notebook_cell("code", "sampling = pd.read_csv(OUT_DIR / 'packet-c-sampling-replicates.csv')\ndisplay(sampling.groupby('method')[['max_site_proportion_error','disease_prevalence_abs_error']].agg(['mean','std','max']))\naggregation = heart.groupby('site').agg(n=('record_id','size'), age_mean=('age','mean'), age_sd=('age','std'), prevalence=('disease_binary','mean'))\ndisplay(aggregation)\nprint('Patient rows:', len(heart), 'Aggregated site rows:', len(aggregation))"),
         notebook_cell("markdown", "反思：站点分层保证了什么？它没有保证哪些人口或测量属性？站点均值隐藏了哪些患者级变异？"),
         notebook_cell("markdown", "## Q8 变换 标准化与泄漏 Packet C和D"),
         notebook_cell("code", "for col in ['chol','oldpeak','trestbps']:\n    s = heart[col].dropna()\n    print(col, 'raw skew', round(s.skew(),3), 'log1p skew', round(np.log1p(s-s.clip(upper=0).min()).skew(),3))\nprint(pd.cut(heart.age.dropna(), 5).value_counts().sort_index())\nprint(pd.qcut(heart.age.dropna(), 5, duplicates='drop').value_counts().sort_index())"),
@@ -1339,7 +1341,7 @@ def build_notebook() -> Path:
         notebook_cell("code", "loadings = pd.DataFrame(PCA(n_components=3).fit(z_bc).components_.T, index=cancer_x.columns, columns=['PC1','PC2','PC3'])\nfor pc in loadings:\n    print(pc, loadings[pc].abs().nlargest(6).index.tolist())"),
         notebook_cell("markdown", "反思：90%解释方差回答了什么，没有回答什么？何时更愿意保留命名特征而不是使用主成分？"),
         notebook_cell("markdown", "## Q10 综合工作流 Packet D"),
-        notebook_cell("code", "workflow = pd.read_csv(ASSET_DIR / 'packet-d-workflow-decision.csv')\nboundaries = pd.read_csv(ASSET_DIR / 'packet-d-boundary-checklist.csv')\ndisplay(workflow)\ndisplay(boundaries)\nassert set(workflow.inquiry_questions.str.cat(sep=' ').split()) >= {f'Q{i}' for i in range(1,11)}"),
+        notebook_cell("code", "workflow = pd.read_csv(OUT_DIR / 'packet-d-workflow-decision.csv')\nboundaries = pd.read_csv(OUT_DIR / 'packet-d-boundary-checklist.csv')\ndisplay(workflow)\ndisplay(boundaries)\nassert set(workflow.inquiry_questions.str.cat(sep=' ').split()) >= {f'Q{i}' for i in range(1,11)}"),
         notebook_cell("markdown", "## 最终反思\n\n用Claim Evidence Reasoning Uncertainty Boundary Stop conditions重写你的Data readiness plan。明确引用Q1至Q10，并说明哪一项证据最可能改变当前决定。"),
     ]
     notebook = {
@@ -1387,10 +1389,10 @@ def build_manifest(doc_paths: list[Path], notebook_path: Path, design_path: Path
         "problem_architecture": {"overarching_problem": design["problem_architecture"]["overarching_problem"], "inquiry_question_ids": [q["id"] for q in QUESTIONS]},
         "course_coverage": coverage,
         "customized": True,
-        "course_brief": "data.md",
-        "source_deck": "chap2_data.pptx",
+        "course_brief": "data/README.md",
+        "source_deck": "materials/chap2_data.pptx",
         "analysis_design": design_path.relative_to(ROOT).as_posix(),
-        "build_script": "scripts/pbl-understanding-data-build.py",
+        "build_script": "src/pbl-understanding-data-build.py",
     }
     path = ROOT / "package-manifest.json"
     path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

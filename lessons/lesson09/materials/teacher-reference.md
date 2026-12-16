@@ -41,7 +41,7 @@ CTG 的深度 2 树：根节点 `Mode ≤ 106`；左支再按 `Max ≤ 234` 切�
 
 ## 参考结果
 
-教师运行 `python scripts/demo_ensemble.py --data wdbc`（或 `--data ctg`）后，结果写入项目根目录 `.tmp/ensemble/<数据名>/`：`model-comparison.csv`、`cross-validation.csv`、`prediction-stability.csv`、`tree-count-curve.csv`、`feature-importance.csv`。以下数字来自 sklearn 1.9.0；版本、线程和浮点差异会带来小幅变化，要求学生解释趋势，不按最后三位小数评分。
+教师运行 `python src/demo_ensemble.py --data wdbc`（或 `--data ctg`）后，结果写入项目根目录 `.tmp/ensemble/<数据名>/`：`model-comparison.csv`、`cross-validation.csv`、`prediction-stability.csv`、`tree-count-curve.csv`、`feature-importance.csv`。以下数字来自 sklearn 1.9.0；版本、线程和浮点差异会带来小幅变化，要求学生解释趋势，不按最后三位小数评分。
 
 | 模型 | A 验证 AUC | A 验证 BA | A 开发集 CV AUC | B 验证 AUC | B 验证 BA | B 分组 CV AUC | B 分组 CV PR-AUC | B 分组 CV BA |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

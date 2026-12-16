@@ -12,7 +12,7 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-SKILL_SCRIPTS = Path(__file__).resolve().parents[2] / ".tools" / "nature-figure" / "scripts"
+SKILL_SCRIPTS = Path(__file__).resolve().parents[1] / ".tools" / "nature-figure" / "scripts"
 _require_alignment = None
 if SKILL_SCRIPTS.exists():
     sys.path.insert(0, str(SKILL_SCRIPTS))

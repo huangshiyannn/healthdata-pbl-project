@@ -7,9 +7,10 @@ import json
 import hashlib
 import pandas as pd
 from sklearn.model_selection import train_test_split
-from lab_utils import FEATURES
 
 BASE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BASE / 'src'))
+from lab_utils import FEATURES
 
 def main():
     names = ['temperature_c', *FEATURES[1:], 'bladder_inflammation', 'nephritis']

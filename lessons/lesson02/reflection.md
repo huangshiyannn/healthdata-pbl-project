@@ -17,6 +17,11 @@
 - 本研究不能回答的问题：不能据此判断变量与疾病结局的因果关系，也不能评价任何预测模型的表现。
 - 后续可改进方向：补充各站点缺失机制的交叉表，对异常值给出更明确的判定阈值与处理记录。
 
+## 干净环境复现记录
+- 环境：隔离 Python 3.13 虚拟环境，安装 numpy/pandas/scipy/scikit-learn/matplotlib/Pillow/python-docx，未复用本机已有包；脚本在导入绘图前切换无头 Agg 后端。
+- 已跑通：`src/pbl-understanding-data-build.py` 的核心分析 `analyze_data()` 读入四站点心脏病数据（920 行，Cleveland 303 / Hungary 294 / VA Long Beach 200 / Switzerland 123；num 分布 0:411、1:265、2:109、3:107、4:28），生成字段字典、尺度案例、质量审计与距离/抽样/变换等派生表，与定稿 outputs 清单一致（无缺失产物）。
+- 失败点与处理：隔离环境缺 Tcl/Tk，matplotlib 默认 Tk 后端无法建图；已在脚本头部 `matplotlib.use("Agg")` 切到无头后端。教学文稿（DOCX）与清单由打包脚本生成，定稿报告与工作单已保留；重跑在临时副本中进行，未覆盖定稿 outputs。
+
 ## 同伴复现记录
 - 复现人 / 日期：____（待同伴回填）
 - 是否在另一台电脑跑通：____（待同伴回填）

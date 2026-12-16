@@ -1,6 +1,6 @@
 """Windows fallback after packaged renderer reports missing bundled LibreOffice.
 Uses an isolated hidden Word instance, opens only supplied DOCX read-only, exports
-to review/, and closes only its own instance. Does not modify source documents.
+to outputs/, and closes only its own instance. Does not modify source documents.
 """
 from pathlib import Path
 import sys

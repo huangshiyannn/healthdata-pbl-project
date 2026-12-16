@@ -1,6 +1,6 @@
 """Reproducible classroom demonstrations for ensemble learning.
 
-Usage: python scripts/demo_ensemble.py --data wdbc   (default; data/)
+Usage: python src/demo_ensemble.py --data wdbc   (default; data/)
        python src/demo_ensemble.py --data ctg    (alternative; data/ctg/, grouped by recording_id)
 """
 from pathlib import Path

@@ -126,7 +126,7 @@ Prior-only概率为35/72，低于0.5，故全部阴性。无预测阳性时preci
 
 ## 来源与材料版本
 
-数据为Jacek Czerniak，UCI Acute Inflammations，https://doi.org/10.24432/C5V59S ，CC BY 4.0。本课进行了二元编码与固定划分，来源细节见data/README.md。实际数据结果由现有scripts/teacher_analysis.py及Notebook复现；本次改版保留其模型与划分。
+数据为Jacek Czerniak，UCI Acute Inflammations，https://doi.org/10.24432/C5V59S ，CC BY 4.0。本课进行了二元编码与固定划分，来源细节见data/README.md。实际数据结果由现有src/teacher_analysis.py及Notebook复现；本次改版保留其模型与划分。
 
 算法与指标参考：https://scikit-learn.org/stable/modules/naive_bayes.html 和 https://scikit-learn.org/stable/modules/model_evaluation.html 。运行和检查结果统一放项目根目录.tmp/naive-bayes/，不作为学生交付缓存。
 

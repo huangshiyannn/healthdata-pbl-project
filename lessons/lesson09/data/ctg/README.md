@@ -31,7 +31,7 @@ AC、FM、UC、DL、DS、DP 由原始计数除以片段时长（秒）得到，�
 
 ## 划分
 
-`scripts/prepare_data_ctg.py` 固定 `random_state=1010`，用 `StratifiedGroupKFold` 按 `recording_id` 分组、按标签分层：
+`src/prepare_ctg.py` 固定 `random_state=1010`，用 `StratifiedGroupKFold` 按 `recording_id` 分组、按标签分层：
 
 | 集合 | 片段数 | 录音数 | pathologic=1 |
 |---|---:|---:|---:|
@@ -45,7 +45,7 @@ AC、FM、UC、DL、DS、DP 由原始计数除以片段时长（秒）得到，�
 
 - 数据页：<https://archive.ics.uci.edu/dataset/193/cardiotocography>，DOI `10.24432/C51S4N`，许可 CC BY 4.0（2026-11-08 核对）。
 - 引用：Campos, D. & Bernardes, J. (2000). Cardiotocography [Dataset]. UCI Machine Learning Repository. 原始研究：Ayres-de-Campos D. et al. SisPorto 2.0: a program for automated analysis of cardiotocograms. *J Matern Fetal Med*, 2000.
-- `raw/cardiotocography.zip` 是 UCI 下载的原始压缩包（SHA-256 记录在 `teacher/split-manifest.json`）。重新生成需要 `xlrd` 读取其中的 `CTG.xls`：`python scripts/prepare_data_ctg.py`。
+- `raw/cardiotocography.zip` 是 UCI 下载的原始压缩包（SHA-256 记录在 `teacher/split-manifest.json`）。重新生成需要 `xlrd` 读取其中的 `CTG.xls`：`python src/prepare_ctg.py`。
 
 ## 使用边界
 

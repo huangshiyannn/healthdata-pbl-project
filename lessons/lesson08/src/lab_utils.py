@@ -8,7 +8,7 @@ from sklearn.svm import SVC
 from sklearn.metrics import confusion_matrix, balanced_accuracy_score, roc_auc_score
 
 BASE = Path(__file__).resolve().parents[1]
-REPO = BASE.parents[2]
+REPO = BASE.parents[1]
 FEATURES = ['pelvic_incidence', 'degree_spondylolisthesis']
 C_GRID = [.01, .1, 1, 10, 100]
 RBF_C = [.1, 1, 10, 100]

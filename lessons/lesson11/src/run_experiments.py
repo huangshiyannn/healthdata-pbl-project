@@ -14,7 +14,7 @@ from sklearn.preprocessing import StandardScaler
 
 
 COURSE = Path(__file__).resolve().parents[1]
-ROOT = COURSE.parents[2]
+ROOT = COURSE
 WDBC = COURSE / 'data' / 'wdbc.csv'
 SEED = 42
 THRESHOLD = 0.5

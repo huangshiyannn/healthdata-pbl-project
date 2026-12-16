@@ -4,7 +4,7 @@
 
 采用 Golub 白血病微阵列表达数据：同一批样本测量了数千个探针，可自然形成一个完整的多重检验家族。诊断包含 ALL（急性淋巴细胞白血病）和 AML（急性髓系白血病）。本课问题是“两种白血病亚型之间哪些表达特征值得进一步验证”，不是“患者与健康人之间有哪些疾病基因”。
 
-`leukemia.csv` 从第 4 讲 `../../4. Dimension-reduction/data/leukemia/leukemia.csv` 按字节复制；没有筛选样本、筛选探针、标准化或添加表达值。数据共 72 份表达样本、7,129 个探针特征；加上三个说明字段，CSV 共 7,132 列。
+`leukemia.csv` 由早期课程的 Golub 白血病数据按字节复制为本课文件；没有筛选样本、筛选探针、标准化或添加表达值。数据共 72 份表达样本、7,129 个探针特征；加上三个说明字段，CSV 共 7,132 列。
 
 | 字段 | 含义 | 本课用途 |
 |---|---|---|
@@ -33,7 +33,7 @@
 
 - OpenML leukemia，ID 1104，version 1：<https://www.openml.org/d/1104>。
 - 来源元数据快照：[openml-metadata.json](openml-metadata.json)。原始下载日期 2026-09-25，仓库记录的在线元数据核验日期 2026-10-02；本次使用本地快照。
-- ARFF 下载：<https://openml.org/data/v1/download/53987/leukemia.arff>。仓库原件位于第 4 讲 `data/leukemia/source/leukemia.arff`。
+- ARFF 下载：<https://openml.org/data/v1/download/53987/leukemia.arff>。原始 ARFF 未纳入仓库；本课 CSV 由该 ARFF 转换而来。
 - Golub et al. (1999), *Molecular Classification of Cancer: Class Discovery and Class Prediction by Gene Expression Monitoring*, Science 286, 531–537：<https://doi.org/10.1126/science.286.5439.531>。
 - OpenML `licence` 字段为 `Public`；保留这一表述，不推定为 CC BY 或 public domain。
 - CSV SHA-256：`915bce00295ac470f6bd970a4032730a170a080642a5da53ab0bcb0545156f19`。

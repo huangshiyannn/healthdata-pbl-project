@@ -5,9 +5,9 @@ import math
 import statistics
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-FIG = ROOT / "Figure" / "Source"
-OUT = ROOT / "Table" / "Final"
+COURSE = Path(__file__).resolve().parents[1]
+FIG = COURSE / "outputs" / "figures" / "source"
+OUT = COURSE / "outputs" / "tables"
 
 
 def rows(path):

@@ -8,14 +8,14 @@
 
 运行方法见 [课程 README](README.md)。以下命令在本讲目录运行，默认 CSV 在仓库根目录 `.tmp/lesson12/default/`。Excel 或其他熟悉的工具均可用于汇总和画图。
 
-默认数据为 WDBC。也可以换成 Golub 白血病数据（`../3. High-dimension/data/leukemia.csv`，72 × 7129）或自己找的数据，按同样的问题完成。
+默认数据为 WDBC。也可以换成其他高维表达数据（如 lesson03 的 `../lesson03/data/cohort120.npz`，120 条 × 23,146 基因）或自己找的数据，按同样的问题完成。
 
 ## Q1　L1 和 L2 改变了什么？
 
 预测 ________。写明你预计哪类惩罚改变非零系数数量、哪类主要缩小系数，以及测试 AUC 是否一定随系数变小而升高。
 
 ```powershell
-python scripts/run_experiments.py --experiment E1
+python src/run_experiments.py --experiment E1
 ```
 
 1. 从 `E1-comparison.csv` 选 `split=locked_test`，填表。
@@ -36,7 +36,7 @@ python scripts/run_experiments.py --experiment E1
 预测 ________。如果在一组 CV 结果中选最高分，然后报告这个分数，评估会有什么风险？
 
 ```powershell
-python scripts/run_experiments.py --experiment E2
+python src/run_experiments.py --experiment E2
 ```
 
 1. 用 `E2-cv-grid.csv` 按惩罚类型画 `C` 与 `mean_auc` 的关系，可将 `C` 轴设为对数。记录 `selected=1` 的配置、均值和 `sd_auc`。
@@ -48,7 +48,7 @@ python scripts/run_experiments.py --experiment E2
 预测 ________。AUC 很高时，预测为 30% 的样本，其观察发生率会接近 30% 吗？要怎样检查？
 
 ```powershell
-python scripts/run_experiments.py --experiment E3
+python src/run_experiments.py --experiment E3
 ```
 
 1. 用 `E3-metrics.csv` 写出样本量、阳性数，以及阈值为 0.5 时的 TP、FN、TN、FP。用分子和分母核算敏感度与特异度。

@@ -1,6 +1,6 @@
 """Build slides/regularization-validation-pbl.pptx with python-pptx.
 
-Run from the lesson folder:  python scripts/build_slides.py
+Run from the lesson folder:  python src/build_slides.py
 Needs python-pptx and matplotlib. Figures are drawn from the course data and written to .tmp/lesson12/slide-figures/.
 """
 from pathlib import Path
@@ -29,7 +29,7 @@ import run_experiments as rx  # noqa: E402  same data, split and models as the e
 BASE = Path(__file__).resolve().parents[1]
 OUT = BASE / 'slides' / 'regularization-validation-pbl.pptx'
 FIG = rx.ROOT / '.tmp' / 'lesson12' / 'slide-figures'
-GOLUB = BASE.parent / '3. High-dimension' / 'data' / 'leukemia.csv'
+GOLUB = BASE.parent / 'lesson05' / 'data' / 'leukemia.csv'
 
 FONT = 'Microsoft YaHei'
 INK, MUTED, TEAL = '173D3D', '526969', '087C77'
@@ -413,7 +413,7 @@ for i, (tag, head, items) in enumerate(cols):
     text(s, x + 18, 136, cw - 36, 22, tag, 15, TEAL if i != 2 else WARM, bold=True)
     text(s, x + 18, 162, cw - 36, 30, head, 19, INK, bold=True, spacing=1.1)
     text(s, x + 18, 206, cw - 36, 200, items, 16, INK, spacing=1.2, after=8)
-text(s, L, 438, W, 40, ['WDBC：11. Over-fitting/data/wdbc.csv　　Golub：3. High-dimension/data/leukemia.csv'], 14, MUTED)
+text(s, L, 438, W, 40, ['WDBC：lesson10/data/wdbc.csv　　Golub：lesson05/data/leukemia.csv'], 14, MUTED)
 
 # 05 concept 1: three ways to fight over-fitting -------------------------------------------------
 s = new_slide('概念 1 · 对抗过拟合', '三类办法：改数据、限模型、严评价',
@@ -484,7 +484,7 @@ st = GOLUB_STAB
 s = new_slide('概念 3 · 怎么选', '用 L1、L2 还是 Elastic Net：先想清楚你要什么',
               f'Golub 计算：标准化 + L1 逻辑回归（C = {st["c"]}，liblinear），对 {st["n"]} 份样本做 {st["boots"]} 次 bootstrap 重拟合，'
               f'每次选中 {st["lo"]}–{st["hi"]} 个探针，合计 {st["distinct"]} 个不同探针，只有 {st["stable"]} 个在 80% 以上的拟合中都被选中。'
-              '数字由 scripts/build_slides.py 生成。原因：表达谱里大量探针高度相关，L1 在相关特征之间几乎是随机挑一个。')
+              '数字由 src/build_slides.py 生成。原因：表达谱里大量探针高度相关，L1 在相关特征之间几乎是随机挑一个。')
 rows = [['你的目标', '常用选择', '原因'],
         ['得到一份短的特征清单（候选标志物）', 'L1 或 Elastic Net', '不重要的系数直接为 0'],
         ['只关心预测，很多弱信号、特征彼此相关', 'L2', '保留全部特征，相关特征一起缩小，系数稳定'],
@@ -500,7 +500,7 @@ keywords(s, 'feature selection stability；stability selection；multicollineari
 
 # 09 concept 4: regularization path ----------------------------------------------------------------
 s = new_slide('概念 4 · 正则化强度', '调节 C：从“全部系数为 0”到“几乎不惩罚”',
-              '图由 scripts/build_slides.py 在 E1 的训练集（341 例）上拟合生成，C 从 0.001 到 10；灰线是 30 个特征，彩色是 C = 10 时 L1 系数绝对值最大的两个。'
+              '图由 src/build_slides.py 在 E1 的训练集（341 例）上拟合生成，C 从 0.001 到 10；灰线是 30 个特征，彩色是 C = 10 时 L1 系数绝对值最大的两个。'
               f'对应数字（E1-path.csv）：L1 在 C ≤ 0.003 时没有非零系数，验证 AUC 0.50；C = 1 时 {l1(1.0)["nonzero"]} 个；'
               f'C = 100 时 {l1(100.0)["nonzero"]} 个，训练 AUC {l1(100.0)["train_auc"]:.3f}。L2 在整个范围内验证 AUC 都在 0.98 以上。')
 s.shapes.add_picture(str(PATH_FIG), Pt(L), Pt(106), width=Pt(W))
@@ -522,7 +522,7 @@ task('探究 Q1 · 实验 E1', 'Q1　L1 和 L2 改变了什么？',
 
 # 11 Q1 results (in-class exercise) ------------------------------------------------------------------
 s = new_slide('探究 Q1 · 课堂练习结果', '结果：L1 只保留约一半特征，AUC 几乎不变',
-              '来源为 scripts/run_experiments.py 默认运行的 E1-comparison.csv（split=locked_test），训练 341、锁定测试 114，阈值 0.5。'
+              '来源为 src/run_experiments.py 默认运行的 E1-comparison.csv（split=locked_test），训练 341、锁定测试 114，阈值 0.5。'
               '追问：L1 与 L2 敏感度的差别对应几个病例？AUC 差 0.001 能说明哪个模型更好吗？')
 rows = [['模型', '非零系数', '平均 |系数|', '测试 AUC', '敏感度', '特异度'],
         ['近似无惩罚', '30', '21.812', '0.9828', '0.952', '0.972'],
@@ -701,7 +701,7 @@ for i, t_ in enumerate(takeaways, 1):
     text(s, L + 16, y + 2, 28, 28, str(i), 14, WHITE, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     text(s, L + 56, y + 3, 430, 56, t_, 16, INK, spacing=1.2)
     y += 66
-items = [('运行', 'python scripts/run_experiments.py\n结果在仓库根目录 .tmp/lesson12/default/'),
+items = [('运行', 'python src/run_experiments.py\n结果在仓库根目录 .tmp/lesson12/default/'),
          ('提交', '实验报告（report-template.md，可改写）：E1–E3 的证据和 Q4 的验证方案'),
          ('翻转课堂', '讲清楚：学到了哪些概念、哪个结果改变了你的判断、做实验时遇到了什么问题')]
 y = 114

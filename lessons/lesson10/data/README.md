@@ -22,8 +22,8 @@ Breast Cancer Wisconsin (Diagnostic)，由 sklearn 内置版本导出：569 条�
 
 ## 备选数据：Golub 白血病表达谱
 
-第 3、4、6 课使用过的 `3. High-dimension/data/leukemia.csv`：72 份样本（ALL 47 / AML 25）× 7129 个探针，典型的“样本少、特征多”。适合在真实表达数据上重做 E4：打乱诊断标签后，对比全局筛选与折内筛选。来源与字段说明见该目录下的 `README.md`。
+跨课复用的 `../lesson05/data/leukemia.csv`：72 份样本（ALL 47 / AML 25）× 7129 个探针，典型的“样本少、特征多”。适合在真实表达数据上重做 E4：打乱诊断标签后，对比全局筛选与折内筛选。来源与字段说明见 `../lesson05/data/README.md`。
 
 ## 重建
 
-CSV 已随课程提供，运行实验不需要联网。`python scripts/run_experiments.py --prepare` 会用固定种子重新生成本目录的文件。
+CSV 已随课程提供，运行实验不需要联网。`python src/run_experiments.py --prepare` 会用固定种子重新生成本目录的文件。

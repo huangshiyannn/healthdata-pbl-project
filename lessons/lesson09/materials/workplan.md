@@ -109,7 +109,7 @@ E8 锁定测试与不确定性：先写定候选模型、评价协议与开发�
 
 E9 解释性与综合审计：比较一棵树的路径与森林聚合输出；在开发集内部验证数据上，以 ROC-AUC 为评分重复置换重要性，结合相关特征矩阵解释重要性分摊与波动。重要性不是因果效应。以证据驱动决策矩阵涵盖表现、稳定性、解释成本、验证范围与改变建议的条件，必须引用 Q0–Q7。
 
-核心图表是 E3/E4 的“从单树到 bagging 再到 RF：表现与预测波动对照”，以及 E6 的“LR/SVM/RF 公平比较”。`scripts/demo_ensemble.py` 已实现 E3（树数曲线）、E4（单树 / bagging / RF 的共享重抽样稳定性）、E6（验证表与开发集 CV，方案 B 分组）和 E9 的特征重要性；E1、E2、E5 由学生按工作单自行完成。E7 的响应切片与单位变换、E8 的配对 bootstrap 区间较偏统计细节，作为可选扩展，不是必做内容。
+核心图表是 E3/E4 的“从单树到 bagging 再到 RF：表现与预测波动对照”，以及 E6 的“LR/SVM/RF 公平比较”。`src/demo_ensemble.py` 已实现 E3（树数曲线）、E4（单树 / bagging / RF 的共享重抽样稳定性）、E6（验证表与开发集 CV，方案 B 分组）和 E9 的特征重要性；E1、E2、E5 由学生按工作单自行完成。E7 的响应切片与单位变换、E8 的配对 bootstrap 区间较偏统计细节，作为可选扩展，不是必做内容。
 
 资料：sklearn ensemble 用户指南 https://scikit-learn.org/stable/modules/ensemble.html ；XGBoost 教程 https://xgboost.readthedocs.io/en/stable/tutorials/model.html 。正式包提供足够的本地说明，链接用于来源核验；AI 辅助解释须通过资料或可复现实验检查。
 

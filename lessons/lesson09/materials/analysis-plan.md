@@ -71,4 +71,4 @@ CTG 包含 2,126 个信号片段、352 个录音文件和 21 个连续特征；�
 - `teacher-reference.md`：教师参考答案与参考结果，仅作背景核对，不能视为本项目实测结果。
 - `data-ctg/README.md`：变量定义、标签、分组结构、来源及使用边界。
 - `data-ctg/teacher/split-manifest.json`：数据来源、字段、固定划分和软件版本记录。
-- `scripts/demo_ensemble.py`：现有课堂演示代码；其逐行 bootstrap 稳定性实现不满足本方案推荐的录音整群抽样。实际分析使用 `04_分析代码/ctg_analysis.py` 的录音整群实现。
+- `src/demo_ensemble.py`：现有课堂演示代码；其逐行 bootstrap 稳定性实现不满足本方案推荐的录音整群抽样。实际分析使用 `src/ctg_analysis.py` 的录音整群实现。

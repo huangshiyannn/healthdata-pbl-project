@@ -28,7 +28,9 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 RANDOM_STATE = 2026
 BASE = Path(__file__).resolve().parent
-OUTPUT = BASE / ".tmp" / "article-analysis.json"
+COURSE = BASE.parent
+DATA = COURSE / "data"
+OUTPUT = COURSE / ".tmp" / "article-analysis.json"
 
 TARGET = "heart_disease_present"
 FEATURES = [
@@ -142,7 +144,7 @@ def metrics(y_true: pd.Series | np.ndarray, probability: np.ndarray, threshold: 
 
 
 def main() -> None:
-    data = pd.read_csv(BASE / "data" / "heart.csv")
+    data = pd.read_csv(DATA / "heart.csv")
     x = data[FEATURES]
     y = data[TARGET].astype(int)
     x_dev, x_test, y_dev, y_test = train_test_split(

@@ -1,6 +1,6 @@
 """Build slides/overfitting-pbl-questions.pptx with python-pptx.
 
-Run from the lesson folder:  python scripts/build_slides.py
+Run from the lesson folder:  python src/build_slides.py
 """
 from pathlib import Path
 import math
@@ -252,7 +252,7 @@ for i, (tag, head, items) in enumerate(cols):
     text(s, x + 18, 140, cw - 36, 22, tag, 15, TEAL if i != 1 else WARM, bold=True)
     text(s, x + 18, 166, cw - 36, 30, head, 20, INK, bold=True, spacing=1.1)
     text(s, x + 18, 212, cw - 36, 180, items, 16, INK, spacing=1.2, after=8)
-text(s, L, 424, W, 40, '也可以用自己找的数据集，按本课的问题做同样的诊断。Golub 数据：3. High-dimension/data/leukemia.csv', 14, MUTED)
+text(s, L, 424, W, 40, '也可以用自己找的数据集，按本课的问题做同样的诊断。Golub 数据：lesson05/data/leukemia.csv', 14, MUTED)
 
 # 04 concept 1: generalisation and data roles -----------------------------------------
 s = new_slide('概念 1 · 泛化', '我们关心的是模型在新样本上的表现',
@@ -491,7 +491,7 @@ card(s, L + 438, 122 + 3 * 78, 418, 70,
 # 19 after class -----------------------------------------------------------------------------
 s = new_slide('课后与翻转课堂', '课后任务与翻转课堂',
               '评分建议：概念 25%，实验与可复现 30%，证据解释 30%，流程设计或审查 15%。')
-items = [('运行', [('python scripts/run_experiments.py（全部实验），加 --experiment E1 只运行一个', {})],
+items = [('运行', [('python src/run_experiments.py（全部实验），加 --experiment E1 只运行一个', {})],
           '结果写在仓库根目录 .tmp/lesson11/；想改实验条件，修改脚本顶部的参数'),
          ('提交', [('工作单（可在模板基础上改写）、Q1–Q7 的实验证据、至少一个自己修改条件的实验、Q8 的流程图或审查记录', {})],
           '工作单只是默认模板，也可以换成自己的数据集，按同样的问题完成'),
