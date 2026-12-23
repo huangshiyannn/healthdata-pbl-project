@@ -1,0 +1,182 @@
+TY  - JOUR
+AU  - Rogers, D.
+AU  - Hahn, M.
+TI  - Extended-connectivity fingerprints
+JO  - Journal of Chemical Information and Modeling
+PY  - 2010
+VL  - 50
+IS  - 5
+SP  - 742
+EP  - 754
+DO  - 10.1021/ci100050t
+ER  -
+
+TY  - JOUR
+AU  - Wu, Z.
+AU  - Ramsundar, B.
+AU  - Feinberg, E. N.
+AU  - Gomes, J.
+AU  - Geniesse, C.
+AU  - Pappu, A. S.
+AU  - Leswing, K.
+AU  - Pande, V.
+TI  - MoleculeNet: a benchmark for molecular machine learning
+JO  - Chemical Science
+PY  - 2018
+VL  - 9
+IS  - 2
+SP  - 513
+EP  - 530
+DO  - 10.1039/C7SC02664A
+ER  -
+
+TY  - JOUR
+AU  - Martins, I. F.
+AU  - Teixeira, A. L.
+AU  - Pinheiro, L.
+AU  - Falcao, A. O.
+TI  - A Bayesian approach to in silico blood-brain barrier penetration modeling
+JO  - Journal of Chemical Information and Modeling
+PY  - 2012
+VL  - 52
+IS  - 6
+SP  - 1686
+EP  - 1697
+DO  - 10.1021/ci300124c
+ER  -
+
+TY  - JOUR
+AU  - Benjamini, Y.
+AU  - Hochberg, Y.
+TI  - Controlling the false discovery rate: a practical and powerful approach to multiple testing
+JO  - Journal of the Royal Statistical Society Series B
+PY  - 1995
+VL  - 57
+IS  - 1
+SP  - 289
+EP  - 300
+DO  - 10.1111/j.2517-6161.1995.tb02031.x
+ER  -
+
+TY  - BOOK
+AU  - Hastie, T.
+AU  - Tibshirani, R.
+AU  - Friedman, J.
+TI  - The Elements of Statistical Learning
+PY  - 2009
+ED  - 2nd ed.
+PB  - Springer
+CY  - New York
+ER  -
+
+TY  - JOUR
+AU  - Tibshirani, R.
+TI  - Regression shrinkage and selection via the lasso
+JO  - Journal of the Royal Statistical Society Series B
+PY  - 1996
+VL  - 58
+IS  - 1
+SP  - 267
+EP  - 288
+DO  - 10.1111/j.2517-6161.1996.tb02080.x
+ER  -
+
+TY  - BOOK
+AU  - Hosmer, D. W.
+AU  - Lemeshow, S.
+AU  - Sturdivant, R. X.
+TI  - Applied Logistic Regression
+PY  - 2013
+ED  - 3rd ed.
+PB  - Wiley
+CY  - Hoboken
+ER  -
+
+TY  - JOUR
+AU  - Cortes, C.
+AU  - Vapnik, V.
+TI  - Support-vector networks
+JO  - Machine Learning
+PY  - 1995
+VL  - 20
+IS  - 3
+SP  - 273
+EP  - 297
+DO  - 10.1023/A:1022627411411
+ER  -
+
+TY  - JOUR
+AU  - Breiman, L.
+TI  - Random forests
+JO  - Machine Learning
+PY  - 2001
+VL  - 45
+IS  - 1
+SP  - 5
+EP  - 32
+DO  - 10.1023/A:1010933404324
+ER  -
+
+TY  - JOUR
+AU  - Friedman, J. H.
+TI  - Greedy function approximation: a gradient boosting machine
+JO  - Annals of Statistics
+PY  - 2001
+VL  - 29
+IS  - 5
+SP  - 1189
+EP  - 1232
+ER  -
+
+TY  - JOUR
+AU  - Saito, T.
+AU  - Rehmsmeier, M.
+TI  - The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets
+JO  - PLoS ONE
+PY  - 2015
+VL  - 10
+IS  - 3
+SP  - e0118432
+DO  - 10.1371/journal.pone.0118432
+ER  -
+
+TY  - JOUR
+AU  - Efron, B.
+TI  - Bootstrap methods: another look at the jackknife
+JO  - Annals of Statistics
+PY  - 1979
+VL  - 7
+IS  - 1
+SP  - 1
+EP  - 26
+DO  - 10.1214/aos/1176344552
+ER  -
+
+TY  - JOUR
+AU  - Lipinski, C. A.
+AU  - Lombardo, F.
+AU  - Dominy, B. W.
+AU  - Feeney, P. J.
+TI  - Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings
+JO  - Advanced Drug Delivery Reviews
+PY  - 1997
+VL  - 23
+IS  - 1-3
+SP  - 3
+EP  - 25
+DO  - 10.1016/S0169-409X(96)00423-1
+ER  -
+
+TY  - JOUR
+AU  - Ertl, P.
+AU  - Rohde, B.
+AU  - Selzer, P.
+TI  - Fast calculation of molecular polar surface area as a sum of fragment-based contributions and its application to the prediction of drug transport properties
+JO  - Journal of Medicinal Chemistry
+PY  - 2000
+VL  - 43
+IS  - 20
+SP  - 3714
+EP  - 3717
+DO  - 10.1021/jm000942e
+ER  -

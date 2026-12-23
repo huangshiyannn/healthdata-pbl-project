@@ -5,8 +5,8 @@
 ## 课程概览
 
 - **课程主题**：生物医学/健康数据的理解、建模、统计检验与机器学习，配合可复现的分析流程。
-- **组织方式**：`lessons/` 下按 `lesson01`～`lesson11` 分目录，每个 lesson 是一个独立小项目。
-- **最终交付**：本仓库链接 + 各 lesson 的研究文档 + 3 分钟展示（展示一条完整证据链，并说明一个研究局限）。
+- **组织方式**：`lessons/` 下按 `lesson01`～`lesson11` 分目录，每个 lesson 是一个独立小项目；期末大作业集中在 `final_project/`。
+- **最终交付**：本仓库链接 + 各 lesson 的研究文档 + 期末大作业论文、数据说明、汇报 PPT 与 AI 使用核验说明（见 `final_project/README.md`）。
 
 ## 目录结构
 
@@ -15,6 +15,7 @@ healthdata_pbl_project/
 ├─ README.md                  # 本文件：课程总览、lesson 清单、复现入口
 ├─ .gitignore
 ├─ templates/                 # 单 lesson 模板（data/src/outputs/report/reflection）
+├─ final_project/             # 期末大作业：BBBP 穿透预测（data/src/outputs/report/slides）
 └─ lessons/
    ├─ lesson01/
    │  ├─ data/                # 数据 + 来源/字段/隐私/版本说明（data/README.md）

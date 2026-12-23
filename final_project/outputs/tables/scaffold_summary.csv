@@ -1,0 +1,7 @@
+﻿pair,n_molecules,n_scaffolds,n_empty_scaffold_records,n_invalid_smiles,n_shared_nonempty,n_empty_shared,n_records_in_shared
+train,1634,933,84.0,5.0,,,
+valid,205,153,5.0,0.0,,,
+test,192,153,10.0,2.0,,,
+train-valid,,71,,,70.0,1.0,592.0
+train-test,,67,,,66.0,1.0,580.0
+valid-test,,21,,,20.0,1.0,113.0
